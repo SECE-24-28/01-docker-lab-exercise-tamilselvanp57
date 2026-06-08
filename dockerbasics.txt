@@ -1,0 +1,60 @@
+HOST A WEBSITE IN A CONTAINER:
+
+
+docker exec -it nginx-box2 bash
+apt update
+apt install zip wget net-tools 
+
+change website URL accordingly
+wget -O mywebsite.zip  https://templatemo.com/download/templatemo_620_compression
+wget -O mywebsite.zip  <web_site_URL>
+
+ls -l
+unzip mywebsite.zip
+ls -l
+
+change directory name accordingly
+cp -rv templatemo_620_compression/* /usr/share/nginx/html/
+cp -rv <directory_name>/* /usr/share/nginx/html/
+
+ls -lh /usr/share/nginx/html/
+
+ 
+
+ATTATCH THE VOLUME (VOLUME CREATION AND ALL):
+
+docker volume ls
+docker volume create mydata
+docker volume ls
+ls -l /var/lib/docker/volumes
+docker run -d --name nginx-container -p 8080:80 -v mydata:/usr/share/nginx/html nginx:latest
+
+
+1. Copy Website Files
+#cp -rv templatemo_620_compression/* /usr/share/nginx/html/
+ Purpose
+     This command copies all website files from your template folder into the Nginx web server directory.
+
+Breakdown
+Part	                        Meaning
+cp	                        Copy command
+-r	                        Copy folders recursively
+-v	                        Verbose mode (shows copied files)
+templatemo_620_compression/*	Source files
+/usr/share/nginx/html/	        Destination folder
+
+Example
+Suppose your template contains:
+
+index.html
+css/
+js/
+images/
+
+This command moves all of them into Nginx’s web folder.
+
+
+3. List Files in Nginx Directory
+       #ls -lh /usr/share/nginx/html/
+        Purpose 
+        Shows files inside the Nginx web directory.
